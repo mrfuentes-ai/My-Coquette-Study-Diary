@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Coquette Study Diary ୨୧ ⋆｡°✩</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'serif'],
+            editorial: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            coquette: {
+              white: '#FFFFFF',
+              ivory: '#FFFDFC',
+              blush: '#FCEEF3',
+              pinkLight: '#FADCE6',
+              pinkMid: '#F7C6D7',
+              pinkAccent: '#F4B8CD',
+              pinkText: '#B87A8E',
+              beigeLight: '#F9F4EF',
+              beigeMid: '#F3EAE1',
+              beigeBorder: '#EADED2',
+              textMain: '#6E5A60',
+              textSoft: '#968087',
+            }
+          },
+          boxShadow: {
+            'coquette': '0 10px 30px -5px rgba(244, 184, 205, 0.22), 0 4px 12px -2px rgba(234, 222, 210, 0.25)',
+            'coquette-sm': '0 4px 14px -2px rgba(244, 184, 205, 0.24)',
+            'inner-soft': 'inset 0 2px 6px 0 rgba(247, 198, 215, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base y texturas suaves tipo papel de diario en rosa pastel, blanco y beige claro */
+    body {
+      background-color: #FFFDFC;
+      background-image: 
+        radial-gradient(circle at 12% 15%, rgba(250, 220, 230, 0.45) 0%, transparent 40%),
+        radial-gradient(circle at 88% 20%, rgba(243, 234, 225, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(252, 238, 243, 0.5) 0%, transparent 45%),
+        radial-gradient(#F2D8E1 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+      color: #6E5A60;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Borde de encaje / puntilla superior e inferior en rosa pastel */
+    .lace-border {
+      background-image: radial-gradient(circle at 10px 0, transparent 6px, #FADCE6 6.5px, #FADCE6 8px, transparent 8.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+      height: 10px;
+    }
+
+    .lace-border-bottom {
+      background-image: radial-gradient(circle at 10px 10px, transparent 6px, #F7C6D7 6.5px, #F7C6D7 8px, transparent 8.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+      height: 10px;
+    }
+
+    /* Efecto hoja de diario con líneas sutiles en rosa muy claro */
+    .diary-paper {
+      background-color: #FFFDFC;
+      background-image: linear-gradient(to bottom, transparent 27px, rgba(247, 198, 215, 0.32) 28px);
+      background-size: 100% 28px;
+      line-height: 28px;
+    }
+
+    /* Scrollbar personalizado coquette pastel */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FCEEF3;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F4B8CD;
+      border-radius: 999px;
+      border: 2px solid #FCEEF3;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EBA5BE;
+    }
+
+    /* Animaciones suaves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .tab-panel {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 0 0 rgba(244, 184, 205, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(244, 184, 205, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 184, 205, 0); }
+    }
+    .autosave-flash {
+      animation: pulseGlow 0.8s ease-out;
+    }
+
+    /* Canvas de confeti fijo sin bloquear clics */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-coquette-pinkLight selection:text-coquette-textMain">
+
+  <!-- Canvas para el efecto de confeti rosa pastel -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Notificación Toast Coquette -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Puntilla decorativa superior -->
+  <div class="lace-border w-full opacity-95"></div>
+
+  <!-- Contenedor Principal -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-1">
+
+    <!-- CABECERA COQUETTE / WONYOUNGISM (Solo Rosa Pastel, Blanco y Beige Claro) -->
+    <header class="relative bg-white/90 backdrop-blur-md border-2 border-coquette-pinkLight rounded-[2rem] p-6 sm:p-8 shadow-coquette mb-7 overflow-hidden">
+      <!-- Adornos difuminados en rosa pastel y beige claro -->
+      <div class="absolute -top-6 -right-6 w-36 h-36 rounded-full bg-coquette-pinkLight/45 blur-2xl pointer-events-none"></div>
+      <div class="absolute -bottom-8 -left-6 w-40 h-40 rounded-full bg-coquette-beigeMid/70 blur-2xl pointer-events-none"></div>
+
+      <div class="relative flex flex-col lg:flex-row items-center justify-between gap-6">
+        
+        <!-- Izquierda: Ilustración Minimalista de Lazo, Perlas y Flores + Título Editable -->
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+          <!-- Medallón Coquette con Lazo de Cinta Rosa Pastel, Flores y Perlas (sin osito) -->
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 flex-shrink-0 bg-gradient-to-br from-coquette-blush via-white to-coquette-beigeLight rounded-full border-2 border-coquette-pinkMid shadow-coquette-sm flex items-center justify-center animate-float">
+            <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Aro interior punteado tipo encaje -->
+              <circle cx="60" cy="60" r="46" stroke="#F4B8CD" stroke-width="1.3" stroke-dasharray="3 3"/>
+              
+              <!-- Guirnalda superior de perlitas crema/beige -->
+              <circle cx="42" cy="24" r="2.2" fill="#F3EAE1" stroke="#DFCBB8" stroke-width="1"/>
+              <circle cx="51" cy="21" r="2.5" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+              <circle cx="60" cy="20" r="3" fill="#FADCE6" stroke="#E5A8BE" stroke-width="1"/>
+              <circle cx="69" cy="21" r="2.5" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+              <circle cx="78" cy="24" r="2.2" fill="#F3EAE1" stroke="#DFCBB8" stroke-width="1"/>
+
+              <!-- Lazo Coquette de Cinta Rosa Pastel Central -->
+              <!-- Lazadas izquierda y derecha -->
+              <path d="M58 55 C38 35, 22 50, 32 63 C40 72, 53 63, 58 58 Z" fill="#FADCE6" stroke="#E2A3B9" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M62 55 C82 35, 98 50, 88 63 C80 72, 67 63, 62 58 Z" fill="#FADCE6" stroke="#E2A3B9" stroke-width="1.8" stroke-linejoin="round"/>
+              <!-- Pliegues interiores del lazo -->
+              <path d="M55 56 C44 48, 37 53, 41 59" stroke="#E2A3B9" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M65 56 C76 48, 83 53, 79 59" stroke="#E2A3B9" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Cintas colgantes -->
+              <path d="M57 60 C51 73, 44 82, 39 89 L46 87 L49 92 C53 83, 57 72, 59 61" fill="#FCEEF3" stroke="#E2A3B9" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="M63 60 C69 73, 76 82, 81 89 L74 87 L71 92 C67 83, 63 72, 61 61" fill="#FCEEF3" stroke="#E2A3B9" stroke-width="1.6" stroke-linejoin="round"/>
+              <!-- Nudo central con perla -->
+              <rect x="55" y="51" width="10" height="10" rx="4" fill="#F7C6D7" stroke="#E2A3B9" stroke-width="1.7"/>
+              <circle cx="60" cy="56" r="2.2" fill="#FFFDFC"/>
+
+              <!-- Florecita de cerezo izquierda -->
+              <g transform="translate(22, 70)">
+                <circle cx="8" cy="3" r="3" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+                <circle cx="13" cy="7" r="3" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+                <circle cx="11" cy="12" r="3" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+                <circle cx="5" cy="12" r="3" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+                <circle cx="3" cy="7" r="3" fill="#FFFFFF" stroke="#E8C7D3" stroke-width="1"/>
+                <circle cx="8" cy="8" r="2.2" fill="#F4B8CD"/>
+              </g>
+
+              <!-- Florecita beige/crema derecha -->
+              <g transform="translate(82, 70)">
+                <circle cx="8" cy="3" r="3" fill="#F9F4EF" stroke="#DFCBB8" stroke-width="1"/>
+                <circle cx="13" cy="7" r="3" fill="#F9F4EF" stroke="#DFCBB8" stroke-width="1"/>
+                <circle cx="11" cy="12" r="3" fill="#F9F4EF" stroke="#DFCBB8" stroke-width="1"/>
+                <circle cx="5" cy="12" r="3" fill="#F9F4EF" stroke="#DFCBB8" stroke-width="1"/>
+                <circle cx="3" cy="7" r="3" fill="#F9F4EF" stroke="#DFCBB8" stroke-width="1"/>
+                <circle cx="8" cy="8" r="2.2" fill="#FADCE6"/>
+              </g>
+            </svg>
+            <span class="absolute -bottom-1 right-1 bg-white border border-coquette-pinkAccent text-coquette-pinkText text-xs px-2 py-0.5 rounded-full font-semibold shadow-xs">୨୧</span>
+          </div>
+
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-coquette-blush border border-coquette-pinkLight text-coquette-pinkText text-xs font-semibold tracking-wider uppercase mb-2">
+              <span>⋆｡°✩</span>
+              <span>Wonyoungism Edition</span>
+              <span>✩°｡⋆</span>
+            </div>
+            <!-- Título editable con guardado automático -->
+            <div class="flex items-center justify-center sm:justify-start gap-2 group">
+              <h1 id="diary-main-title" contenteditable="true" spellcheck="false"
+                  title="Haz clic para personalizar el título"
+                  class="font-serif text-3xl sm:text-4xl font-bold text-coquette-textMain tracking-tight focus:outline-none focus:bg-coquette-blush/70 px-2 -mx-2 rounded-xl transition border border-transparent focus:border-coquette-pinkMid">
+                My Coquette Study Diary
+              </h1>
+              <span class="text-coquette-pinkText text-xl font-normal">୨୧</span>
+            </div>
+
+            <!-- Frase motivadora editable con guardado automático -->
+            <div class="mt-1.5 flex items-center justify-center sm:justify-start gap-2 group">
+              <span class="text-coquette-pinkText text-sm">♡</span>
+              <p id="motiv-quote" contenteditable="true" spellcheck="false"
+                 title="Haz clic para editar tu frase motivadora"
+                 class="font-editorial italic text-lg sm:text-xl text-coquette-textSoft focus:outline-none focus:bg-coquette-blush/60 px-2 py-0.5 rounded-lg transition border border-transparent focus:border-coquette-pinkMid">
+                Romanticize your study routine ⋆｡°✩
+              </p>
+              <span class="text-xs text-coquette-pinkText/70 opacity-75 group-hover:opacity-100 transition" title="Editable">✎</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Indicador de Guardado Automático + Fecha + Widget Progreso -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 w-full lg:w-auto">
+          
+          <!-- Badge de Guardado Automático en Tiempo Real -->
+          <div id="autosave-badge" class="bg-coquette-blush/90 border border-coquette-pinkMid px-3.5 py-1.5 rounded-full flex items-center justify-center gap-2 text-xs font-semibold text-coquette-pinkText shadow-xs transition-all">
+            <span class="w-2 h-2 rounded-full bg-coquette-pinkAccent"></span>
+            <span id="autosave-text">♡ Guardado automáticamente</span>
+          </div>
+
+          <!-- Fecha actual -->
+          <div class="bg-coquette-beigeLight border border-coquette-beigeBorder px-4 py-1.5 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm font-medium text-coquette-textMain">
+            <span class="text-coquette-pinkText">❀</span>
+            <span id="current-date-display">Cargando fecha...</span>
+          </div>
+
+          <!-- Mini Widget de Progreso Diario -->
+          <div class="bg-gradient-to-r from-coquette-blush to-white border border-coquette-pinkLight px-4 py-2.5 rounded-2xl shadow-coquette-sm min-w-[235px]">
+            <div class="flex items-center justify-between text-xs font-semibold text-coquette-textMain mb-1.5">
+              <span class="flex items-center gap-1.5">
+                <span class="text-coquette-pinkText">✦</span> Progreso de hoy
+              </span>
+              <span id="header-progress-text" class="text-coquette-pinkText font-bold">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-coquette-pinkLight p-0.5">
+              <div id="header-progress-bar" class="h-full bg-gradient-to-r from-coquette-pinkLight to-coquette-pinkAccent rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="header-progress-sub" class="text-[11px] text-coquette-textSoft mt-1 text-right">0 de 0 tareas listas ♡</p>
+          </div>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS COQUETTE PASTEL -->
+    <nav aria-label="Secciones del diario" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-7">
+      <button onclick="switchTab('horario')" id="tab-btn-horario"
+        class="tab-btn active-tab flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-coquette-pinkLight text-coquette-textMain border-coquette-pinkAccent shadow-coquette-sm">
+        <span>୨୧</span>
+        <span>Horario Semanal</span>
+      </button>
+
+      <button onclick="switchTab('calendario')" id="tab-btn-calendario"
+        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-white/95 text-coquette-textMain border-coquette-pinkLight hover:border-coquette-pinkAccent hover:bg-coquette-blush">
+        <span>❀</span>
+        <span>Planificador Mensual</span>
+      </button>
+
+      <button onclick="switchTab('tareas')" id="tab-btn-tareas"
+        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-white/95 text-coquette-textMain border-coquette-pinkLight hover:border-coquette-pinkAccent hover:bg-coquette-blush">
+        <span>♡</span>
+        <span>Tracker de Tareas</span>
+      </button>
+
+      <button onclick="switchTab('diario')" id="tab-btn-diario"
+        class="tab-btn flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-white/95 text-coquette-textMain border-coquette-pinkLight hover:border-coquette-pinkAccent hover:bg-coquette-blush">
+        <span>✎</span>
+        <span>Diario de Clase</span>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 1: HORARIO SEMANAL                                -->
+    <!-- ========================================================= -->
+    <section id="panel-horario" class="tab-panel">
+      <div class="bg-white/95 backdrop-blur-sm border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-8 shadow-coquette">
+        
+        <!-- Encabezado de sección -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-dashed border-coquette-pinkMid">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coquette-textMain flex items-center gap-2.5">
+              <span class="text-coquette-pinkText">୨୧</span>
+              <span>Horario de Clases</span>
+              <span class="text-coquette-pinkText text-lg">✿</span>
+            </h2>
+            <p class="text-sm text-coquette-textSoft mt-1">
+              Haz clic en cualquier celda para editar una asignatura o usa <span class="font-semibold text-coquette-pinkText">«+ Añadir»</span> en tus horas libres.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2 self-start sm:self-center">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#F9DCE6] text-coquette-textMain border border-[#F2BFD1]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#F4B8CD]"></span> Asignaturas
+            </span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#F5EDE4] text-coquette-textSoft border border-[#EADED2]">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#DFCBB8]"></span> Descanso
+            </span>
+          </div>
+        </div>
+
+        <!-- Tabla Responsiva del Horario (6 columnas x 9 franjas horarias) -->
+        <div class="overflow-x-auto pb-2">
+          <table class="w-full min-w-[780px] border-separate border-spacing-2">
+            <thead>
+              <tr>
+                <th class="w-32 bg-coquette-beigeLight border border-coquette-beigeBorder rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Hora ⋆
+                </th>
+                <th class="bg-gradient-to-b from-coquette-blush to-coquette-pinkLight/75 border border-coquette-pinkMid rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Lunes <span class="text-coquette-pinkText font-normal">♡</span>
+                </th>
+                <th class="bg-gradient-to-b from-coquette-blush to-coquette-pinkLight/75 border border-coquette-pinkMid rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Martes <span class="text-coquette-pinkText font-normal">❀</span>
+                </th>
+                <th class="bg-gradient-to-b from-coquette-blush to-coquette-pinkLight/75 border border-coquette-pinkMid rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Miércoles <span class="text-coquette-pinkText font-normal">✦</span>
+                </th>
+                <th class="bg-gradient-to-b from-coquette-blush to-coquette-pinkLight/75 border border-coquette-pinkMid rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Jueves <span class="text-coquette-pinkText font-normal">✿</span>
+                </th>
+                <th class="bg-gradient-to-b from-coquette-blush to-coquette-pinkLight/75 border border-coquette-pinkMid rounded-2xl py-3 px-3 text-center font-serif text-base font-bold text-coquette-textMain">
+                  Viernes <span class="text-coquette-pinkText font-normal">୨୧</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody">
+              <!-- Generado dinámicamente por JS con las 9 franjas exactas -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 2: PLANIFICADOR MENSUAL CON CALENDARIO            -->
+    <!-- ========================================================= -->
+    <section id="panel-calendario" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Calendario Principal (8 columnas en lg) -->
+        <div class="lg:col-span-8 bg-white/95 backdrop-blur-sm border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-7 shadow-coquette">
+          <!-- Controles del mes -->
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-dashed border-coquette-pinkMid">
+            <button onclick="changeMonth(-1)" aria-label="Mes anterior"
+              class="w-10 h-10 rounded-full bg-coquette-blush hover:bg-coquette-pinkLight text-coquette-pinkText border border-coquette-pinkMid flex items-center justify-center transition shadow-xs font-bold">
+              ‹
+            </button>
+            <div class="text-center">
+              <span class="text-xs uppercase tracking-widest text-coquette-pinkText font-semibold block">⋆｡°✩ Calendario ✩°｡⋆</span>
+              <h2 id="calendar-month-title" class="font-serif text-2xl sm:text-3xl font-bold text-coquette-textMain capitalize">
+                Diciembre 2026
+              </h2>
+            </div>
+            <button onclick="changeMonth(1)" aria-label="Mes siguiente"
+              class="w-10 h-10 rounded-full bg-coquette-blush hover:bg-coquette-pinkLight text-coquette-pinkText border border-coquette-pinkMid flex items-center justify-center transition shadow-xs font-bold">
+              ›
+            </button>
+          </div>
+
+          <!-- Días de la semana L a D -->
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2 text-center">
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-textSoft bg-coquette-beigeLight rounded-xl border border-coquette-beigeBorder/60">Lun</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-textSoft bg-coquette-beigeLight rounded-xl border border-coquette-beigeBorder/60">Mar</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-textSoft bg-coquette-beigeLight rounded-xl border border-coquette-beigeBorder/60">Mié</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-textSoft bg-coquette-beigeLight rounded-xl border border-coquette-beigeBorder/60">Jue</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-textSoft bg-coquette-beigeLight rounded-xl border border-coquette-beigeBorder/60">Vie</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-pinkText bg-coquette-blush rounded-xl border border-coquette-pinkLight">Sáb</div>
+            <div class="py-2 text-xs sm:text-sm font-bold text-coquette-pinkText bg-coquette-blush rounded-xl border border-coquette-pinkLight">Dom</div>
+          </div>
+
+          <!-- Cuadrícula de días -->
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+            <!-- Renderizado por JS -->
+          </div>
+
+          <!-- Leyenda aesthetic en tonos pastel -->
+          <div class="mt-5 pt-4 border-t border-coquette-pinkLight/70 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+            <span class="px-3 py-1 rounded-full bg-[#FADCE6] text-coquette-textMain border border-[#F2BFD1]">Examen ✦</span>
+            <span class="px-3 py-1 rounded-full bg-coquette-blush text-coquette-pinkText border border-coquette-pinkMid">Entrega ♡</span>
+            <span class="px-3 py-1 rounded-full bg-coquette-beigeLight text-coquette-textMain border border-coquette-beigeBorder">Evento ❀</span>
+            <span class="px-3 py-1 rounded-full bg-white text-coquette-textSoft border border-coquette-pinkLight">Estudio ✎</span>
+          </div>
+        </div>
+
+        <!-- Panel Lateral del Día Seleccionado (4 columnas en lg) -->
+        <div class="lg:col-span-4 bg-white/95 backdrop-blur-sm border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-6 shadow-coquette flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-coquette-pinkMid">
+              <div>
+                <span class="text-xs font-semibold text-coquette-pinkText uppercase tracking-wider">Notas del día ୨୧</span>
+                <h3 id="selected-date-label" class="font-serif text-xl font-bold text-coquette-textMain mt-0.5">
+                  Selecciona un día
+                </h3>
+              </div>
+              <span class="w-9 h-9 rounded-full bg-coquette-blush border border-coquette-pinkLight flex items-center justify-center text-coquette-pinkText">❀</span>
+            </div>
+
+            <!-- Formulario para añadir evento -->
+            <form id="calendar-event-form" onsubmit="addCalendarEvent(event)" class="space-y-3 mb-5 bg-coquette-beigeLight/75 p-4 rounded-2xl border border-coquette-beigeBorder">
+              <div>
+                <label class="block text-xs font-semibold text-coquette-textMain mb-1">Título del evento o examen</label>
+                <input type="text" id="cal-event-title" required placeholder="Ej. Examen Mates B..."
+                  class="w-full px-3.5 py-2 rounded-xl bg-white border border-coquette-pinkLight text-sm text-coquette-textMain placeholder:text-coquette-textSoft/60 focus:outline-none focus:border-coquette-pinkAccent transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-coquette-textMain mb-1">Etiqueta aesthetic</label>
+                <select id="cal-event-tag"
+                  class="w-full px-3.5 py-2 rounded-xl bg-white border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition">
+                  <option value="Examen ✦">Examen ✦</option>
+                  <option value="Entrega ♡">Entrega ♡</option>
+                  <option value="Evento ❀">Evento ❀</option>
+                  <option value="Estudio ✎">Estudio ✎</option>
+                </select>
+              </div>
+              <button type="submit"
+                class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#FADCE6] to-[#F7C6D7] hover:from-[#F7C6D7] hover:to-[#F4B8CD] text-coquette-textMain border border-[#E8B2C5] font-semibold text-sm shadow-coquette-sm transition flex items-center justify-center gap-1.5">
+                <span>+ Guardar en calendario</span>
+                <span>୨୧</span>
+              </button>
+            </form>
+
+            <!-- Lista de eventos del día seleccionado -->
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-coquette-textSoft mb-2.5">Programado para este día:</h4>
+              <div id="selected-day-events-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                <!-- Renderizado por JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3 border-t border-coquette-pinkLight/60 text-center text-xs text-coquette-textSoft italic font-editorial">
+            “Little steps every day lead to big dreams ⋆｡°✩”
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 3: TRACKER DE TAREAS CON CONFETI ROSA PASTEL      -->
+    <!-- ========================================================= -->
+    <section id="panel-tareas" class="tab-panel hidden">
+      <div class="max-w-4xl mx-auto bg-white/95 backdrop-blur-sm border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-8 shadow-coquette">
+        
+        <!-- Cabecera + Barra de progreso coquette -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-dashed border-coquette-pinkMid">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-coquette-textMain flex items-center gap-2">
+              <span class="text-coquette-pinkText">♡</span>
+              <span>To-Do & Study Tracker</span>
+              <span class="text-coquette-pinkText">୨୧</span>
+            </h2>
+            <p class="text-sm text-coquette-textSoft mt-1">
+              Marca tus tareas como completadas para celebrar con confeti rosa pastel ⋆｡°✩
+            </p>
+          </div>
+
+          <!-- Progreso visual -->
+          <div class="bg-coquette-blush/85 border border-coquette-pinkMid rounded-2xl p-4 min-w-[250px]">
+            <div class="flex justify-between items-center text-xs font-bold text-coquette-pinkText mb-1.5">
+              <span>Progreso Total ❀</span>
+              <span id="tasks-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-3.5 bg-white rounded-full overflow-hidden border border-coquette-pinkLight p-0.5 shadow-inner-soft">
+              <div id="tasks-progress-fill" class="h-full bg-gradient-to-r from-[#FADCE6] via-[#F7C6D7] to-[#F4B8CD] rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p id="tasks-progress-count" class="text-xs text-coquette-textSoft mt-1.5 text-right font-medium">0 / 0 completadas</p>
+          </div>
+        </div>
+
+        <!-- Formulario para añadir nueva tarea -->
+        <form onsubmit="addTask(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-3 bg-coquette-beigeLight/75 p-4 rounded-2xl border border-coquette-beigeBorder mb-6">
+          <div class="sm:col-span-5">
+            <input type="text" id="task-input-text" required placeholder="¿Qué toca estudiar o entregar hoy? ✎"
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-coquette-pinkLight text-sm text-coquette-textMain placeholder:text-coquette-textSoft/60 focus:outline-none focus:border-coquette-pinkAccent transition" />
+          </div>
+          <div class="sm:col-span-3">
+            <select id="task-input-subject"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition">
+              <!-- Opciones pobladas dinámicamente desde las asignaturas del horario -->
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <select id="task-input-tag"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition">
+              <option value="Deberes ✎">Deberes ✎</option>
+              <option value="Repaso ❀">Repaso ❀</option>
+              <option value="Importante ✦">Importante ✦</option>
+              <option value="Proyecto ♡">Proyecto ♡</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit"
+              class="w-full h-full py-2.5 px-4 rounded-xl bg-[#FADCE6] hover:bg-[#F7C6D7] text-coquette-textMain border border-[#E8B2C5] font-semibold text-sm shadow-coquette-sm transition flex items-center justify-center gap-1">
+              <span>+ Añadir</span>
+              <span>♡</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Filtros rápidos -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <button onclick="setTaskFilter('all')" id="filter-task-all" class="task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FADCE6] text-coquette-textMain border border-[#E8B2C5] transition">Todas</button>
+            <button onclick="setTaskFilter('pending')" id="filter-task-pending" class="task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-coquette-blush text-coquette-textSoft hover:bg-coquette-pinkLight transition">Pendientes</button>
+            <button onclick="setTaskFilter('done')" id="filter-task-done" class="task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-coquette-blush text-coquette-textSoft hover:bg-coquette-pinkLight transition">Completadas ✦</button>
+          </div>
+          <button onclick="clearCompletedTasks()" class="text-xs text-coquette-textSoft hover:text-coquette-pinkText underline decoration-dotted transition">
+            Limpiar completadas
+          </button>
+        </div>
+
+        <!-- Lista de Tareas -->
+        <div id="tasks-list-container" class="space-y-3">
+          <!-- Renderizado por JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN 4: DIARIO DE CLASE ("¿Qué hice hoy en clase?")    -->
+    <!-- ========================================================= -->
+    <section id="panel-diario" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Formulario tipo página de diario (5 columnas en lg) -->
+        <div class="lg:col-span-5 bg-white/95 border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-7 shadow-coquette relative overflow-hidden">
+          <!-- Lazo decorativo superior en rosa pastel -->
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-coquette-pinkMid">
+            <div>
+              <span class="text-xs font-semibold text-coquette-pinkText uppercase tracking-wider">Study Log ୨୧</span>
+              <h2 class="font-serif text-2xl font-bold text-coquette-textMain">¿Qué hice en clase?</h2>
+            </div>
+            <svg class="w-9 h-9 text-[#E2A3B9]" viewBox="0 0 40 40" fill="none">
+              <path d="M20 18 C10 8, 4 22, 18 20 C6 24, 10 34, 18 22 M20 18 C30 8, 36 22, 22 20 C34 24, 30 34, 22 22" stroke="currentColor" stroke-width="1.8" fill="#FADCE6"/>
+              <circle cx="20" cy="20" r="3" fill="#F7C6D7"/>
+            </svg>
+          </div>
+
+          <form onsubmit="addDiaryEntry(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-coquette-textMain mb-1">Fecha ❀</label>
+                <input type="date" id="diary-date-input" required
+                  class="w-full px-3.5 py-2 rounded-xl bg-coquette-beigeLight/60 border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-coquette-textMain mb-1">Asignatura ✦</label>
+                <select id="diary-subject-input" required
+                  class="w-full px-3.5 py-2 rounded-xl bg-coquette-beigeLight/60 border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition">
+                  <!-- Opciones dinámicas -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Selector de Mood Aesthetic SIN emojis estándar (6 moods en rosa pastel, blanco y beige claro) -->
+            <div>
+              <label class="block text-xs font-semibold text-coquette-textMain mb-2">Mood de la clase (elige uno) ♡</label>
+              <div id="mood-selector-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                <!-- Botones de mood generados por JS -->
+              </div>
+              <input type="hidden" id="diary-mood-value" value="feliz" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-semibold text-coquette-textMain">Apuntes, temas vistos o deberes ✎</label>
+                <span class="text-[10px] text-coquette-textSoft">Borrador auto-guardado</span>
+              </div>
+              <textarea id="diary-notes-input" rows="4" required placeholder="Hoy explicaron el tema nuevo, hicimos ejercicios y dejé mis apuntes bonitos..."
+                class="w-full px-4 py-2 rounded-2xl diary-paper border border-coquette-pinkLight text-sm text-coquette-textMain placeholder:text-coquette-textSoft/60 focus:outline-none focus:border-coquette-pinkAccent transition resize-none"></textarea>
+            </div>
+
+            <button type="submit"
+              class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#FADCE6] to-[#F7C6D7] hover:from-[#F7C6D7] hover:to-[#F4B8CD] text-coquette-textMain border border-[#E8B2C5] font-semibold text-sm shadow-coquette-sm transition flex items-center justify-center gap-2">
+              <span>Guardar en mi diario</span>
+              <span>୨୧</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Historial de Entradas del Diario (7 columnas en lg) -->
+        <div class="lg:col-span-7 bg-white/95 backdrop-blur-sm border-2 border-coquette-pinkLight rounded-[2rem] p-5 sm:p-7 shadow-coquette flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-dashed border-coquette-pinkMid">
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-coquette-textMain flex items-center gap-2">
+                <span>Páginas Recientes</span>
+                <span class="text-coquette-pinkText text-lg">⋆｡°✩</span>
+              </h3>
+              <p class="text-xs text-coquette-textSoft">Tu historial personal por día y asignatura</p>
+            </div>
+
+            <!-- Filtro por asignatura -->
+            <div class="flex items-center gap-2">
+              <select id="diary-filter-subject" onchange="renderDiaryEntries()"
+                class="px-3.5 py-2 rounded-full bg-coquette-blush border border-coquette-pinkMid text-xs font-semibold text-coquette-textMain focus:outline-none">
+                <option value="ALL">Todas las asignaturas ✿</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="diary-entries-list" class="space-y-4 max-h-[540px] overflow-y-auto pr-1">
+            <!-- Tarjetas de diario renderizadas por JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PIE DE PÁGINA DISCRETO CON RESTAURACIÓN -->
+    <footer class="mt-10 pt-5 border-t border-coquette-pinkLight flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-coquette-textSoft">
+      <p class="flex items-center gap-1.5">
+        <span class="text-coquette-pinkText">୨୧</span>
+        <span>Hecho con cariño soft coquette para organizar tu estudio</span>
+        <span class="text-coquette-pinkText">⋆｡°✩</span>
+      </p>
+      <div class="flex items-center gap-3">
+        <span class="text-[11px] bg-coquette-blush text-coquette-pinkText border border-coquette-pinkLight px-2.5 py-1 rounded-full font-medium">Guardado automático activo ✓</span>
+        <button onclick="openResetModal()" class="text-coquette-textSoft hover:text-coquette-pinkText underline decoration-dotted transition">
+          Restaurar datos por defecto
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Puntilla decorativa inferior -->
+  <div class="lace-border-bottom w-full opacity-95 mt-4"></div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PARA EDITAR / AÑADIR ASIGNATURA EN EL HORARIO       -->
+  <!-- ========================================================= -->
+  <div id="schedule-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#6E5A60]/25 backdrop-blur-xs p-4">
+    <div class="bg-white border-2 border-coquette-pinkLight rounded-[2rem] max-w-md w-full p-6 shadow-coquette animate-[popIn_0.25s_ease-out]">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-dashed border-coquette-pinkMid">
+        <div>
+          <span id="modal-slot-meta" class="text-xs font-semibold text-coquette-pinkText uppercase tracking-wider">Miércoles • 13:10–14:05</span>
+          <h3 id="modal-slot-title" class="font-serif text-xl font-bold text-coquette-textMain">Añadir Asignatura ୨୧</h3>
+        </div>
+        <button onclick="closeScheduleModal()" class="w-8 h-8 rounded-full bg-coquette-blush text-coquette-pinkText hover:bg-coquette-pinkLight transition flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="saveScheduleSlot(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-coquette-textMain mb-1">Nombre de la asignatura o actividad</label>
+          <input type="text" id="modal-subject-input" placeholder="Ej. Francés, Repaso, Música..."
+            class="w-full px-4 py-2.5 rounded-xl bg-coquette-beigeLight/60 border border-coquette-pinkLight text-sm text-coquette-textMain focus:outline-none focus:border-coquette-pinkAccent transition" />
+          <p class="text-[11px] text-coquette-textSoft mt-1.5">Sugerencias rápidas:</p>
+          <div class="flex flex-wrap gap-1.5 mt-1.5" id="quick-subject-chips">
+            <!-- Chips de asignaturas existentes -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2">
+          <button type="button" id="modal-clear-btn" onclick="clearScheduleSlot()"
+            class="px-4 py-2.5 rounded-xl bg-coquette-beigeLight hover:bg-coquette-beigeMid text-coquette-textSoft border border-coquette-beigeBorder text-xs font-semibold transition">
+            Dejar libre («+ Añadir»)
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" onclick="closeScheduleModal()"
+              class="px-4 py-2.5 rounded-xl border border-coquette-pinkLight text-coquette-textSoft text-xs font-semibold hover:bg-coquette-blush transition">
+              Cancelar
+            </button>
+            <button type="submit"
+              class="px-5 py-2.5 rounded-xl bg-[#FADCE6] hover:bg-[#F7C6D7] text-coquette-textMain border border-[#E8B2C5] text-xs font-semibold shadow-coquette-sm transition">
+              Guardar ♡
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE CONFIRMACIÓN PARA RESTAURAR DATOS                -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#6E5A60]/25 backdrop-blur-xs p-4">
+    <div class="bg-white border-2 border-coquette-pinkLight rounded-[2rem] max-w-sm w-full p-6 shadow-coquette text-center">
+      <div class="w-12 h-12 rounded-full bg-coquette-blush border border-coquette-pinkMid text-coquette-pinkText flex items-center justify-center mx-auto mb-3 text-lg">
+        ୨୧
+      </div>
+      <h3 class="font-serif text-xl font-bold text-coquette-textMain mb-2">¿Restaurar datos originales?</h3>
+      <p class="text-xs text-coquette-textSoft mb-5 leading-relaxed">
+        Esto volverá a poner tu horario original de lunes a viernes y los ejemplos iniciales del planner.
+      </p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-coquette-pinkLight text-xs font-semibold text-coquette-textMain hover:bg-coquette-blush transition">
+          Cancelar
+        </button>
+        <button onclick="confirmResetDefaults()" class="px-4 py-2 rounded-xl bg-[#FADCE6] hover:bg-[#F7C6D7] text-coquette-textMain border border-[#E8B2C5] text-xs font-semibold shadow-coquette-sm transition">
+          Sí, restaurar ❀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA CON AUTO-GUARDADO              -->
+  <!-- ========================================================= -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATOS POR DEFECTO Y CONFIGURACIÓN PASTEL AESTHETIC
+    // ---------------------------------------------------------
+    const STORAGE_KEY = 'coquette_study_diary_pastel_v2';
+
+    const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
+
+    const DEFAULT_SCHEDULE = [
+      {
+        time: '8:00–8:55',
+        isBreak: false,
+        slots: ['Mates B', 'Mates B', 'GEHI', 'DIGI', 'TECNO']
+      },
+      {
+        time: '8:55–9:50',
+        isBreak: false,
+        slots: ['LANG', 'DIGI', 'DIGI', 'Tutoria', 'LANG']
+      },
+      {
+        time: '9:50–10:45',
+        isBreak: false,
+        slots: ['EVCE', 'EFIS', 'EFIS', 'GEHI', 'FIQU']
+      },
+      {
+        time: '10:45–11:05',
+        isBreak: true,
+        slots: ['Descanso', 'Descanso', 'Descanso', 'Descanso', 'Descanso']
+      },
+      {
+        time: '11:05–12:00',
+        isBreak: false,
+        slots: ['GEHI', 'LCAS', 'TECNO', 'LANG', 'Mates B']
+      },
+      {
+        time: '12:00–12:55',
+        isBreak: false,
+        slots: ['TECNO', 'RELI', 'LCAS', 'FIQU', 'LCAT']
+      },
+      {
+        time: '12:55–13:10',
+        isBreak: true,
+        slots: ['Descanso', 'Descanso', 'Descanso', 'Descanso', 'Descanso']
+      },
+      {
+        time: '13:10–14:05',
+        isBreak: false,
+        slots: ['FIQU', 'LCAT', '', 'LCAS', '']
+      },
+      {
+        time: '14:05–15:00',
+        isBreak: false,
+        slots: ['LCAT', 'Extrascolar', '', 'Mates B', '']
+      }
+    ];
+
+    const BASE_SUBJECTS = [
+      'Mates B', 'LANG', 'EVCE', 'GEHI', 'TECNO', 'FIQU',
+      'LCAT', 'DIGI', 'EFIS', 'LCAS', 'RELI', 'Tutoria', 'Extrascolar'
+    ];
+
+    // 6 Moods en paleta exclusivamente rosa pastel, blanco y beige claro (sin emojis estándar)
+    const MOODS = [
+      {
+        id: 'feliz',
+        label: 'Feliz',
+        sign: '♡ ˖ ࣪⊹',
+        bgClass: 'bg-[#FCEEF3] border-[#F4B8CD] text-[#6E5A60]',
+        svg: `<svg class="w-5 h-5 text-[#D894AC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="7" fill="#FADCE6"/>
+                <circle cx="9.8" cy="10.8" r="0.9" fill="#6E5A60" stroke="none"/>
+                <circle cx="14.2" cy="10.8" r="0.9" fill="#6E5A60" stroke="none"/>
+                <path d="M9.5 13.8 Q12 15.8 14.5 13.8" stroke="#6E5A60" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: 'motivada',
+        label: 'Motivada',
+        sign: '⋆｡°✩',
+        bgClass: 'bg-[#FADCE6] border-[#E8B2C5] text-[#6E5A60]',
+        svg: `<svg class="w-5 h-5 text-[#D894AC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z" fill="#FFFDFC" stroke-linejoin="round"/>
+              </svg>`
+      },
+      {
+        id: 'tranquila',
+        label: 'Tranquila',
+        sign: '❀ ·˚ ༘',
+        bgClass: 'bg-[#F9F4EF] border-[#DFCBB8] text-[#6E5A60]',
+        svg: `<svg class="w-5 h-5 text-[#B99E89]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="7" r="2.6" fill="#FFFFFF"/>
+                <circle cx="16.5" cy="10.5" r="2.6" fill="#FFFFFF"/>
+                <circle cx="14.8" cy="15.8" r="2.6" fill="#FFFFFF"/>
+                <circle cx="9.2" cy="15.8" r="2.6" fill="#FFFFFF"/>
+                <circle cx="7.5" cy="10.5" r="2.6" fill="#FFFFFF"/>
+                <circle cx="12" cy="12" r="2.3" fill="#FADCE6"/>
+              </svg>`
+      },
+      {
+        id: 'cansada',
+        label: 'Cansada',
+        sign: '☁ ᶻ 𝗓',
+        bgClass: 'bg-[#F3EAE1] border-[#DFCBB8] text-[#6E5A60]',
+        svg: `<svg class="w-5 h-5 text-[#B99E89]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M15 4.8A7.2 7.2 0 1 0 19.2 15 5.8 5.8 0 0 1 15 4.8z" fill="#FFFDFC" stroke-linejoin="round"/>
+              </svg>`
+      },
+      {
+        id: 'aburrida',
+        label: 'Aburrida',
+        sign: '✎ ･ﾟ',
+        bgClass: 'bg-[#FFFDFC] border-[#EADED2] text-[#968087]',
+        svg: `<svg class="w-5 h-5 text-[#C8B2A2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <circle cx="12" cy="12" r="7" fill="#F9F4EF"/>
+                <line x1="9.5" y1="14" x2="14.5" y2="14" stroke-linecap="round"/>
+                <circle cx="9.8" cy="10.5" r="0.8" fill="#968087" stroke="none"/>
+                <circle cx="14.2" cy="10.5" r="0.8" fill="#968087" stroke="none"/>
+              </svg>`
+      },
+      {
+        id: 'dificil',
+        label: 'Difícil',
+        sign: '୨୧ !',
+        bgClass: 'bg-[#FCEEF3] border-[#EADED2] text-[#6E5A60]',
+        svg: `<svg class="w-5 h-5 text-[#D894AC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M12 19s-6.5-4.2-6.5-9.2A3.8 3.8 0 0 1 12 7.2a3.8 3.8 0 0 1 6.5 2.6C18.5 14.8 12 19 12 19z" fill="#FADCE6" stroke-linejoin="round"/>
+              </svg>`
+      }
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function createDefaultState() {
+      const today = getTodayISO();
+      return {
+        title: 'My Coquette Study Diary',
+        quote: 'Romanticize your study routine ⋆｡°✩',
+        activeTab: 'horario',
+        schedule: JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),
+        events: {
+          [today]: [
+            { id: 'ev-1', title: 'Repasar fórmulas de Mates B', tag: 'Estudio ✎' },
+            { id: 'ev-2', title: 'Organizar apuntes bonitos', tag: 'Entrega ♡' }
+          ]
+        },
+        tasks: [
+          { id: 't-1', text: 'Hacer ejercicios de Mates B (pág. 42)', subject: 'Mates B', tag: 'Deberes ✎', done: false },
+          { id: 't-2', text: 'Subrayar resumen de GEHI en tonos pastel', subject: 'GEHI', tag: 'Repaso ❀', done: true },
+          { id: 't-3', text: 'Preparar esquema de FIQU', subject: 'FIQU', tag: 'Importante ✦', done: false }
+        ],
+        diaryDraft: {
+          date: today,
+          subject: 'Mates B',
+          mood: 'feliz',
+          notes: ''
+        },
+        diary: [
+          {
+            id: 'd-1',
+            date: today,
+            subject: 'Mates B',
+            mood: 'feliz',
+            notes: 'Hoy entendí súper bien los ejercicios nuevos y dejé mis apuntes súper ordenados con títulos serif ୨୧.'
+          },
+          {
+            id: 'd-2',
+            date: today,
+            subject: 'LANG',
+            mood: 'tranquila',
+            notes: 'Lectura en clase y práctica de vocabulario. Ambiente muy tranquilo y productivo ❀.'
+          }
+        ]
+      };
+    }
+
+    // Estado global
+    let appState = loadState();
+    let currentCalendarDate = new Date();
+    let selectedCalendarISO = getTodayISO();
+    let currentTaskFilter = 'all';
+    let editingSlotCoords = null; // { rowIdx, colIdx }
+    let saveFlashTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...createDefaultState(), ...parsed };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    // Guardado automático inmediato con destello visual en el badge de cabecera
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        triggerAutosaveFeedback();
+      } catch (e) {
+        console.error('Error guardando en localStorage', e);
+      }
+      updateProgressWidgets();
+    }
+
+    function triggerAutosaveFeedback() {
+      const badge = document.getElementById('autosave-badge');
+      const text = document.getElementById('autosave-text');
+      if (!badge || !text) return;
+
+      text.textContent = '♡ Guardando cambios...';
+      badge.classList.remove('autosave-flash');
+      void badge.offsetWidth; // Reiniciar animación CSS
+      badge.classList.add('autosave-flash');
+
+      clearTimeout(saveFlashTimeout);
+      saveFlashTimeout = setTimeout(() => {
+        text.textContent = '♡ Guardado automáticamente';
+      }, 650);
+    }
+
+    // ---------------------------------------------------------
+    // 2. UTILIDADES DE INTERFAZ Y NAVEGACIÓN
+    // ---------------------------------------------------------
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'bg-white/95 border-2 border-coquette-pinkMid text-coquette-textMain px-4 py-2.5 rounded-full shadow-coquette text-xs sm:text-sm font-semibold flex items-center gap-2 animate-[popIn_0.25s_ease-out]';
+      toast.innerHTML = `<span class="text-coquette-pinkText">୨୧</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(6px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    function switchTab(tabName) {
+      const panels = ['horario', 'calendario', 'tareas', 'diario'];
+      panels.forEach(p => {
+        const panelEl = document.getElementById(`panel-${p}`);
+        const btnEl = document.getElementById(`tab-btn-${p}`);
+        if (p === tabName) {
+          panelEl.classList.remove('hidden');
+          btnEl.className = 'tab-btn active-tab flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-coquette-pinkLight text-coquette-textMain border-coquette-pinkAccent shadow-coquette-sm';
+        } else {
+          panelEl.classList.add('hidden');
+          btnEl.className = 'tab-btn flex items-center gap-2 px-5 py-3 rounded-full text-sm sm:text-base font-semibold transition-all duration-300 border-2 bg-white/95 text-coquette-textMain border-coquette-pinkLight hover:border-coquette-pinkAccent hover:bg-coquette-blush';
+        }
+      });
+      appState.activeTab = tabName;
+      saveState();
+    }
+
+    function formatDisplayDate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+    }
+
+    function getAllUniqueSubjects() {
+      const set = new Set(BASE_SUBJECTS);
+      appState.schedule.forEach(row => {
+        if (!row.isBreak) {
+          row.slots.forEach(s => {
+            if (s && s.trim() !== '') set.add(s.trim());
+          });
+        }
+      });
+      return Array.from(set);
+    }
+
+    function populateSubjectDropdowns() {
+      const subjects = getAllUniqueSubjects();
+      const taskSelect = document.getElementById('task-input-subject');
+      const diarySelect = document.getElementById('diary-subject-input');
+      const diaryFilter = document.getElementById('diary-filter-subject');
+
+      if (taskSelect) {
+        taskSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+      }
+      if (diarySelect) {
+        const currentDraftSubj = appState.diaryDraft?.subject || subjects[0];
+        diarySelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+        if (subjects.includes(currentDraftSubj)) {
+          diarySelect.value = currentDraftSubj;
+        }
+      }
+      if (diaryFilter) {
+        const prev = diaryFilter.value || 'ALL';
+        diaryFilter.innerHTML = `<option value="ALL">Todas las asignaturas ✿</option>` +
+          subjects.map(s => `<option value="${s}">${s}</option>`).join('');
+        diaryFilter.value = prev;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 3. SECCIÓN 1: HORARIO SEMANAL (ROSA PASTEL & BEIGE CLARO)
+    // ---------------------------------------------------------
+    function renderSchedule() {
+      const tbody = document.getElementById('schedule-tbody');
+      tbody.innerHTML = '';
+
+      appState.schedule.forEach((row, rowIdx) => {
+        const tr = document.createElement('tr');
+
+        // Columna 1: Franja Horaria en beige claro suave
+        const timeTd = document.createElement('td');
+        timeTd.className = row.isBreak
+          ? 'bg-[#F5EDE4] border border-[#EADED2] rounded-2xl py-2 px-2.5 text-center text-xs font-bold text-coquette-textSoft whitespace-nowrap'
+          : 'bg-coquette-beigeLight border border-coquette-beigeBorder rounded-2xl py-3 px-2.5 text-center text-xs sm:text-sm font-bold text-coquette-textMain whitespace-nowrap';
+        timeTd.innerHTML = row.isBreak
+          ? `<span>${row.time}</span><span class="block text-[10px] font-normal opacity-85">Pausa ❀</span>`
+          : `<span>${row.time}</span>`;
+        tr.appendChild(timeTd);
+
+        // Columnas 2 a 6: Lunes a Viernes
+        row.slots.forEach((subject, colIdx) => {
+          const td = document.createElement('td');
+
+          if (row.isBreak) {
+            // Descanso en beige claro cálido (#F5EDE4)
+            td.className = 'bg-gradient-to-r from-[#F5EDE4] via-[#FFFDFC] to-[#F5EDE4] border border-[#EADED2] rounded-2xl py-2 px-3 text-center';
+            td.innerHTML = `
+              <div class="inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-coquette-textSoft tracking-wide">
+                <span>❀</span>
+                <span>Descanso</span>
+                <span>୨୧</span>
+              </div>
+            `;
+          } else if (!subject || subject.trim() === '') {
+            // Celda libre con opción «+ Añadir» en blanco/marfil con borde discontinuo rosa pastel
+            td.className = 'bg-white/90 hover:bg-coquette-blush border-2 border-dashed border-coquette-pinkMid rounded-2xl p-2 text-center transition cursor-pointer group';
+            td.onclick = () => openScheduleModal(rowIdx, colIdx);
+            td.innerHTML = `
+              <button type="button" class="w-full py-2 px-2 rounded-xl text-xs font-bold text-coquette-pinkText group-hover:scale-105 transition flex items-center justify-center gap-1">
+                <span>+ Añadir</span>
+                <span class="opacity-80">♡</span>
+              </button>
+            `;
+          } else {
+            // Todas las asignaturas comparten exactamente el mismo rosa pastel dulce (#F9DCE6)
+            td.className = 'bg-[#F9DCE6] hover:bg-[#F7C6D7] border border-[#F2BFD1] rounded-2xl p-2.5 text-center shadow-coquette-sm transition cursor-pointer group relative';
+            td.onclick = () => openScheduleModal(rowIdx, colIdx);
+            td.title = 'Haz clic para editar o cambiar esta clase';
+            td.innerHTML = `
+              <div class="flex flex-col items-center justify-center min-h-[42px]">
+                <span class="text-[#6E5A60] font-bold text-xs sm:text-sm tracking-wide">${escapeHTML(subject)}</span>
+                <span class="text-[10px] text-[#968087] opacity-0 group-hover:opacity-100 transition mt-0.5">✎ editar</span>
+              </div>
+            `;
+          }
+
+          tr.appendChild(td);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openScheduleModal(rowIdx, colIdx) {
+      editingSlotCoords = { rowIdx, colIdx };
+      const row = appState.schedule[rowIdx];
+      const currentVal = row.slots[colIdx] || '';
+
+      document.getElementById('modal-slot-meta').textContent = `${DAYS[colIdx]} • ${row.time}`;
+      document.getElementById('modal-slot-title').textContent = currentVal ? 'Editar Asignatura ୨୧' : 'Añadir Asignatura ୨୧';
+      const input = document.getElementById('modal-subject-input');
+      input.value = currentVal;
+
+      // Chips rápidos de asignaturas
+      const chipsContainer = document.getElementById('quick-subject-chips');
+      chipsContainer.innerHTML = getAllUniqueSubjects().slice(0, 10).map(subj => `
+        <button type="button" onclick="document.getElementById('modal-subject-input').value='${subj}'"
+          class="px-2.5 py-1 rounded-full bg-coquette-blush hover:bg-coquette-pinkLight text-coquette-textMain text-[11px] font-semibold border border-coquette-pinkMid transition">
+          ${subj}
+        </button>
+      `).join('');
+
+      const modal = document.getElementById('schedule-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeScheduleModal() {
+      const modal = document.getElementById('schedule-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      editingSlotCoords = null;
+    }
+
+    function saveScheduleSlot(e) {
+      e.preventDefault();
+      if (!editingSlotCoords) return;
+      const val = document.getElementById('modal-subject-input').value.trim();
+      const { rowIdx, colIdx } = editingSlotCoords;
+      appState.schedule[rowIdx].slots[colIdx] = val;
+      saveState();
+      renderSchedule();
+      populateSubjectDropdowns();
+      closeScheduleModal();
+      showToast(val ? `Guardado: ${val} ❀` : 'Franja horaria liberada ♡');
+    }
+
+    function clearScheduleSlot() {
+      if (!editingSlotCoords) return;
+      const { rowIdx, colIdx } = editingSlotCoords;
+      appState.schedule[rowIdx].slots[colIdx] = '';
+      saveState();
+      renderSchedule();
+      closeScheduleModal();
+      showToast('Hora libre lista para añadir ♡');
+    }
+
+    // ---------------------------------------------------------
+    // 4. SECCIÓN 2: PLANIFICADOR MENSUAL CON CALENDARIO
+    // ---------------------------------------------------------
+    function renderCalendar() {
+      const year = currentCalendarDate.getFullYear();
+      const month = currentCalendarDate.getMonth();
+
+      const monthName = new Date(year, month, 1).toLocaleDateString('es-ES', {
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('calendar-month-title').textContent = monthName;
+
+      const grid = document.getElementById('calendar-days-grid');
+      grid.innerHTML = '';
+
+      const firstDay = new Date(year, month, 1);
+      const startOffset = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayISO = getTodayISO();
+
+      for (let i = 0; i < startOffset; i++) {
+        const emptyCell = document.createElement('div');
+        emptyCell.className = 'min-h-[64px] sm:min-h-[78px] rounded-2xl bg-coquette-beigeLight/45 border border-transparent';
+        grid.appendChild(emptyCell);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+        const dayEvents = appState.events[iso] || [];
+        const isSelected = iso === selectedCalendarISO;
+        const isToday = iso === todayISO;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectCalendarDay(iso);
+
+        let baseClasses = 'min-h-[64px] sm:min-h-[78px] rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between border transition-all duration-200 relative text-left ';
+        if (isSelected) {
+          baseClasses += 'bg-gradient-to-b from-coquette-blush to-coquette-pinkLight border-2 border-coquette-pinkAccent shadow-coquette-sm scale-[1.02]';
+        } else if (isToday) {
+          baseClasses += 'bg-coquette-beigeLight border-2 border-coquette-beigeBorder hover:border-coquette-pinkAccent';
+        } else {
+          baseClasses += 'bg-white hover:bg-coquette-blush/60 border-coquette-pinkLight/80 hover:border-coquette-pinkMid';
+        }
+        btn.className = baseClasses;
+
+        // Puntos indicadores exclusivamente en rosa pastel y beige
+        const dotsHTML = dayEvents.slice(0, 3).map(ev => {
+          let dotColor = 'bg-[#F4B8CD]';
+          if (ev.tag.includes('Entrega')) dotColor = 'bg-[#E8A4BC]';
+          if (ev.tag.includes('Evento')) dotColor = 'bg-[#DFCBB8]';
+          if (ev.tag.includes('Estudio')) dotColor = 'bg-[#CBB3A0]';
+          return `<span class="w-2 h-2 rounded-full ${dotColor}"></span>`;
+        }).join('');
+
+        const firstEventPreview = dayEvents[0]
+          ? `<span class="hidden sm:block w-full truncate text-[10px] px-1.5 py-0.5 rounded-md bg-white/90 text-coquette-textMain font-medium border border-coquette-pinkLight">${escapeHTML(dayEvents[0].title)}</span>`
+          : '';
+
+        btn.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-bold ${isSelected ? 'text-coquette-pinkText' : 'text-coquette-textMain'}">${day}</span>
+            ${isToday ? '<span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-coquette-beigeMid text-coquette-textMain border border-coquette-beigeBorder">Hoy</span>' : ''}
+          </div>
+          ${firstEventPreview}
+          <div class="flex items-center justify-center gap-1 mt-auto pt-1">
+            ${dotsHTML}
+            ${dayEvents.length > 3 ? `<span class="text-[9px] font-bold text-coquette-pinkText">+${dayEvents.length - 3}</span>` : ''}
+          </div>
+        `;
+
+        grid.appendChild(btn);
+      }
+
+      renderSelectedDayEvents();
+    }
+
+    function changeMonth(delta) {
+      currentCalendarDate = new Date(
+        currentCalendarDate.getFullYear(),
+        currentCalendarDate.getMonth() + delta,
+        1
+      );
+      renderCalendar();
+    }
+
+    function selectCalendarDay(iso) {
+      selectedCalendarISO = iso;
+      renderCalendar();
+    }
+
+    function renderSelectedDayEvents() {
+      const label = document.getElementById('selected-date-label');
+      const list = document.getElementById('selected-day-events-list');
+
+      const formatted = formatDisplayDate(selectedCalendarISO);
+      label.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
+
+      const events = appState.events[selectedCalendarISO] || [];
+      if (events.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-6 px-3 rounded-2xl bg-coquette-beigeLight/65 border border-dashed border-coquette-pinkMid">
+            <p class="text-xs text-coquette-textSoft">No hay eventos anotados este día ❀</p>
+            <p class="text-[11px] text-coquette-pinkText mt-1">¡Añade un examen o entrega arriba! ୨୧</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = events.map(ev => {
+        let badgeStyle = 'bg-[#FADCE6] text-coquette-textMain border-[#F2BFD1]';
+        if (ev.tag.includes('Evento')) badgeStyle = 'bg-coquette-beigeLight text-coquette-textMain border-coquette-beigeBorder';
+        if (ev.tag.includes('Estudio')) badgeStyle = 'bg-white text-coquette-textSoft border-coquette-pinkLight';
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-coquette-ivory border border-coquette-pinkLight hover:border-coquette-pinkMid transition">
+            <div class="min-w-0">
+              <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeStyle} mb-1">
+                ${escapeHTML(ev.tag)}
+              </span>
+              <p class="text-xs sm:text-sm font-semibold text-coquette-textMain truncate">${escapeHTML(ev.title)}</p>
+            </div>
+            <button onclick="deleteCalendarEvent('${ev.id}')" title="Eliminar evento"
+              class="w-7 h-7 rounded-full bg-white hover:bg-coquette-pinkLight text-coquette-textSoft hover:text-coquette-textMain border border-coquette-pinkLight flex items-center justify-center text-xs transition flex-shrink-0">
+              ✕
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCalendarEvent(e) {
+      e.preventDefault();
+      const titleInput = document.getElementById('cal-event-title');
+      const tagSelect = document.getElementById('cal-event-tag');
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      if (!appState.events[selectedCalendarISO]) {
+        appState.events[selectedCalendarISO] = [];
+      }
+
+      appState.events[selectedCalendarISO].push({
+        id: 'ev-' + Date.now(),
+        title,
+        tag: tagSelect.value
+      });
+
+      titleInput.value = '';
+      saveState();
+      renderCalendar();
+      showToast('Evento guardado en el calendario ❀');
+    }
+
+    function deleteCalendarEvent(eventId) {
+      const list = appState.events[selectedCalendarISO] || [];
+      appState.events[selectedCalendarISO] = list.filter(ev => ev.id !== eventId);
+      if (appState.events[selectedCalendarISO].length === 0) {
+        delete appState.events[selectedCalendarISO];
+      }
+      saveState();
+      renderCalendar();
+      showToast('Evento eliminado ♡');
+    }
+
+    // ---------------------------------------------------------
+    // 5. SECCIÓN 3: TRACKER DE TAREAS + CONFETI ROSA PASTEL
+    // ---------------------------------------------------------
+    function renderTasks() {
+      const container = document.getElementById('tasks-list-container');
+      let filtered = appState.tasks;
+      if (currentTaskFilter === 'pending') filtered = appState.tasks.filter(t => !t.done);
+      if (currentTaskFilter === 'done') filtered = appState.tasks.filter(t => t.done);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-3xl bg-coquette-beigeLight/70 border-2 border-dashed border-coquette-pinkMid">
+            <p class="font-serif text-lg text-coquette-textMain mb-1">Todo despejado por aquí ୨୧</p>
+            <p class="text-xs text-coquette-textSoft">Añade una tarea nueva arriba para empezar tu sesión aesthetic ⋆｡°✩</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = filtered.map(task => `
+          <div class="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl border transition-all duration-300 ${
+            task.done
+              ? 'bg-coquette-blush/55 border-coquette-pinkLight opacity-85'
+              : 'bg-white border-coquette-pinkMid/75 shadow-xs hover:border-coquette-pinkAccent'
+          }">
+            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+              <!-- Checkbox Coquette Pastel personalizado -->
+              <button type="button" onclick="toggleTask('${task.id}', event)" aria-label="Marcar tarea"
+                class="w-7 h-7 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all duration-300 ${
+                  task.done
+                    ? 'bg-[#FADCE6] border-[#E8B2C5] text-[#6E5A60] scale-105 shadow-coquette-sm'
+                    : 'bg-coquette-ivory border-coquette-pinkAccent text-transparent hover:bg-coquette-blush'
+                }">
+                <span class="text-xs font-bold">♡</span>
+              </button>
+
+              <div class="min-w-0 flex-1">
+                <p class="text-sm sm:text-base font-semibold transition ${
+                  task.done ? 'line-through text-coquette-textSoft' : 'text-coquette-textMain'
+                }">
+                  ${escapeHTML(task.text)}
+                </p>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#FADCE6] text-coquette-textMain border border-[#F2BFD1]">
+                    ${escapeHTML(task.subject)}
+                  </span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-coquette-beigeLight text-coquette-textSoft border border-coquette-beigeBorder">
+                    ${escapeHTML(task.tag)}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="deleteTask('${task.id}')" title="Eliminar tarea"
+              class="w-8 h-8 rounded-full bg-coquette-ivory hover:bg-coquette-pinkLight text-coquette-textSoft hover:text-coquette-textMain border border-coquette-pinkLight flex items-center justify-center text-xs transition flex-shrink-0">
+              ✕
+            </button>
+          </div>
+        `).join('');
+      }
+
+      updateProgressWidgets();
+    }
+
+    function addTask(e) {
+      e.preventDefault();
+      const input = document.getElementById('task-input-text');
+      const subject = document.getElementById('task-input-subject').value;
+      const tag = document.getElementById('task-input-tag').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      appState.tasks.unshift({
+        id: 't-' + Date.now(),
+        text,
+        subject,
+        tag,
+        done: false
+      });
+
+      input.value = '';
+      saveState();
+      renderTasks();
+      showToast('Tarea añadida y guardada ୨୧');
+    }
+
+    function toggleTask(taskId, clickEvent) {
+      const task = appState.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.done = !task.done;
+      saveState();
+      renderTasks();
+
+      if (task.done) {
+        const rect = clickEvent?.currentTarget?.getBoundingClientRect();
+        const originX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+        const originY = rect ? rect.top + rect.height / 2 : window.innerHeight / 3;
+        launchPinkConfetti(originX, originY);
+        showToast('¡Tarea completada! Sigue así ⋆｡°✩');
+      }
+    }
+
+    function deleteTask(taskId) {
+      appState.tasks = appState.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderTasks();
+    }
+
+    function setTaskFilter(filter) {
+      currentTaskFilter = filter;
+      ['all', 'pending', 'done'].forEach(f => {
+        const btn = document.getElementById(`filter-task-${f}`);
+        if (f === filter) {
+          btn.className = 'task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#FADCE6] text-coquette-textMain border border-[#E8B2C5] transition';
+        } else {
+          btn.className = 'task-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-coquette-blush text-coquette-textSoft hover:bg-coquette-pinkLight transition';
+        }
+      });
+      renderTasks();
+    }
+
+    function clearCompletedTasks() {
+      appState.tasks = appState.tasks.filter(t => !t.done);
+      saveState();
+      renderTasks();
+      showToast('Tareas completadas archivadas ❀');
+    }
+
+    function updateProgressWidgets() {
+      const total = appState.tasks.length;
+      const done = appState.tasks.filter(t => t.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('header-progress-text').textContent = `${pct}%`;
+      document.getElementById('header-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-sub').textContent = `${done} de ${total} tareas listas ♡`;
+
+      document.getElementById('tasks-progress-pct').textContent = `${pct}%`;
+      document.getElementById('tasks-progress-fill').style.width = `${pct}%`;
+      document.getElementById('tasks-progress-count').textContent = `${done} / ${total} completadas`;
+    }
+
+    // ---------------------------------------------------------
+    // 6. ANIMACIÓN DE CONFETI ROSA PASTEL Y BLANCO (CANVAS)
+    // ---------------------------------------------------------
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfettiCanvas);
+    resizeConfettiCanvas();
+
+    function launchPinkConfetti(originX, originY) {
+      // Paleta exclusivamente pastel: rosa suave, blanco y crema
+      const colors = ['#FADCE6', '#F7C6D7', '#F4B8CD', '#FCEEF3', '#FFFFFF', '#F3EAE1', '#F2BFD1'];
+      const shapes = ['heart', 'petal', 'sparkle'];
+
+      for (let i = 0; i < 65; i++) {
+        const angle = (Math.random() * Math.PI * 2);
+        const speed = 4 + Math.random() * 8.5;
+        confettiParticles.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 4.2,
+          size: 6 + Math.random() * 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 9,
+          gravity: 0.21 + Math.random() * 0.09,
+          drag: 0.97,
+          alpha: 1
+        });
+      }
+
+      if (!confettiAnimId) {
+        animateConfetti();
+      }
+    }
+
+    function drawHeart(ctx, size) {
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      confettiParticles.forEach(p => {
+        p.vx *= p.drag;
+        p.vy = p.vy * p.drag + p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        p.alpha -= 0.011;
+
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate((p.rotation * Math.PI) / 180);
+        confettiCtx.globalAlpha = Math.max(0, p.alpha);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.strokeStyle = '#E8B2C5';
+        confettiCtx.lineWidth = 0.6;
+
+        if (p.shape === 'heart') {
+          drawHeart(confettiCtx, p.size * 1.2);
+          confettiCtx.stroke();
+        } else if (p.shape === 'petal') {
+          confettiCtx.beginPath();
+          confettiCtx.ellipse(0, 0, p.size * 0.7, p.size * 0.4, 0, 0, Math.PI * 2);
+          confettiCtx.fill();
+          confettiCtx.stroke();
+        } else {
+          confettiCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+        }
+        confettiCtx.restore();
+      });
+
+      confettiParticles = confettiParticles.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 30);
+
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 7. SECCIÓN 4: DIARIO DE CLASE Y SELECTOR DE MOOD + BORRADOR
+    // ---------------------------------------------------------
+    function renderMoodSelector() {
+      const grid = document.getElementById('mood-selector-grid');
+      const selectedMood = document.getElementById('diary-mood-value').value;
+
+      grid.innerHTML = MOODS.map(m => {
+        const isSelected = m.id === selectedMood;
+        return `
+          <button type="button" onclick="selectDiaryMood('${m.id}')"
+            class="p-2.5 rounded-2xl border-2 text-left transition-all flex flex-col gap-1 ${
+              isSelected
+                ? `${m.bgClass} shadow-coquette-sm scale-[1.02]`
+                : 'bg-white/90 border-coquette-pinkLight text-coquette-textSoft hover:bg-coquette-blush/60'
+            }">
+            <div class="flex items-center justify-between">
+              ${m.svg}
+              <span class="text-[11px] font-bold">${m.sign}</span>
+            </div>
+            <span class="text-[11px] font-semibold leading-tight text-coquette-textMain">${m.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDiaryMood(moodId) {
+      document.getElementById('diary-mood-value').value = moodId;
+      appState.diaryDraft.mood = moodId;
+      saveState();
+      renderMoodSelector();
+    }
+
+    function syncDiaryDraftInputs() {
+      const dateInput = document.getElementById('diary-date-input');
+      const subjInput = document.getElementById('diary-subject-input');
+      const notesInput = document.getElementById('diary-notes-input');
+      const moodInput = document.getElementById('diary-mood-value');
+
+      if (!appState.diaryDraft) {
+        appState.diaryDraft = {
+          date: getTodayISO(),
+          subject: 'Mates B',
+          mood: 'feliz',
+          notes: ''
+        };
+      }
+
+      dateInput.value = appState.diaryDraft.date || getTodayISO();
+      if (appState.diaryDraft.subject) subjInput.value = appState.diaryDraft.subject;
+      moodInput.value = appState.diaryDraft.mood || 'feliz';
+      notesInput.value = appState.diaryDraft.notes || '';
+
+      // Listeners de auto-guardado en tiempo real para el borrador del diario
+      dateInput.addEventListener('change', () => {
+        appState.diaryDraft.date = dateInput.value;
+        saveState();
+      });
+      subjInput.addEventListener('change', () => {
+        appState.diaryDraft.subject = subjInput.value;
+        saveState();
+      });
+      notesInput.addEventListener('input', () => {
+        appState.diaryDraft.notes = notesInput.value;
+        saveState();
+      });
+    }
+
+    function addDiaryEntry(e) {
+      e.preventDefault();
+      const date = document.getElementById('diary-date-input').value;
+      const subject = document.getElementById('diary-subject-input').value;
+      const mood = document.getElementById('diary-mood-value').value;
+      const notes = document.getElementById('diary-notes-input').value.trim();
+
+      if (!notes) return;
+
+      appState.diary.unshift({
+        id: 'd-' + Date.now(),
+        date,
+        subject,
+        mood,
+        notes
+      });
+
+      document.getElementById('diary-notes-input').value = '';
+      appState.diaryDraft.notes = '';
+      saveState();
+      renderDiaryEntries();
+      showToast('Página guardada en tu diario ୨୧');
+    }
+
+    function deleteDiaryEntry(entryId) {
+      appState.diary = appState.diary.filter(d => d.id !== entryId);
+      saveState();
+      renderDiaryEntries();
+      showToast('Entrada eliminada ♡');
+    }
+
+    function renderDiaryEntries() {
+      const container = document.getElementById('diary-entries-list');
+      const filterSubj = document.getElementById('diary-filter-subject').value;
+
+      const entries = filterSubj === 'ALL'
+        ? appState.diary
+        : appState.diary.filter(d => d.subject === filterSubj);
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-3xl bg-coquette-beigeLight/70 border-2 border-dashed border-coquette-pinkMid">
+            <p class="font-serif text-lg text-coquette-textMain mb-1">Aún no hay apuntes aquí ❀</p>
+            <p class="text-xs text-coquette-textSoft">Escribe qué tal fue tu clase hoy en el formulario de la izquierda ✎</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = entries.map(entry => {
+        const moodObj = MOODS.find(m => m.id === entry.mood) || MOODS[0];
+        const formattedDate = formatDisplayDate(entry.date);
+
+        return `
+          <article class="relative bg-gradient-to-br from-coquette-ivory to-coquette-blush/45 border-2 border-coquette-pinkLight rounded-3xl p-4 sm:p-5 shadow-xs hover:border-coquette-pinkMid transition">
+            <!-- Cabecera de la hoja -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-dashed border-coquette-pinkMid">
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full bg-[#FADCE6] text-coquette-textMain border border-[#F2BFD1] text-xs font-bold shadow-2xs">
+                  ${escapeHTML(entry.subject)}
+                </span>
+                <span class="text-xs font-semibold text-coquette-textSoft capitalize">
+                  ${formattedDate}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <!-- Badge de Mood Aesthetic -->
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-semibold ${moodObj.bgClass}">
+                  ${moodObj.svg}
+                  <span>${moodObj.label} ${moodObj.sign}</span>
+                </span>
+                <button onclick="deleteDiaryEntry('${entry.id}')" title="Borrar entrada"
+                  class="w-7 h-7 rounded-full bg-white hover:bg-coquette-pinkLight text-coquette-textSoft hover:text-coquette-textMain border border-coquette-pinkLight flex items-center justify-center text-xs transition">
+                  ✕
+                </button>
+              </div>
+            </div>
+
+            <!-- Contenido de la entrada -->
+            <p class="text-sm text-coquette-textMain leading-relaxed whitespace-pre-line font-medium">
+              ${escapeHTML(entry.notes)}
+            </p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ---------------------------------------------------------
+    // 8. RESTAURACIÓN DE DATOS Y SEGURIDAD HTML
+    // ---------------------------------------------------------
+    function openResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetDefaults() {
+      appState = createDefaultState();
+      saveState();
+      document.getElementById('diary-main-title').textContent = appState.title;
+      document.getElementById('motiv-quote').textContent = appState.quote;
+      populateSubjectDropdowns();
+      syncDiaryDraftInputs();
+      renderSchedule();
+      renderCalendar();
+      renderTasks();
+      renderMoodSelector();
+      renderDiaryEntries();
+      switchTab('horario');
+      closeResetModal();
+      showToast('Datos restaurados por defecto ୨୧');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // ---------------------------------------------------------
+    // 9. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // ---------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // Fecha actual en cabecera
+      const nowFormatted = new Date().toLocaleDateString('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      document.getElementById('current-date-display').textContent =
+        nowFormatted.charAt(0).toUpperCase() + nowFormatted.slice(1);
+
+      // Título principal editable con guardado automático
+      const titleEl = document.getElementById('diary-main-title');
+      titleEl.textContent = appState.title || 'My Coquette Study Diary';
+      titleEl.addEventListener('input', () => {
+        appState.title = titleEl.textContent.trim() || 'My Coquette Study Diary';
+        saveState();
+      });
+
+      // Frase motivadora editable con guardado automático
+      const quoteEl = document.getElementById('motiv-quote');
+      quoteEl.textContent = appState.quote || 'Romanticize your study routine ⋆｡°✩';
+      quoteEl.addEventListener('input', () => {
+        appState.quote = quoteEl.textContent.trim() || 'Romanticize your study routine ⋆｡°✩';
+        saveState();
+      });
+
+      // Render inicial de todos los módulos
+      populateSubjectDropdowns();
+      syncDiaryDraftInputs();
+      renderSchedule();
+      renderCalendar();
+      renderTasks();
+      renderMoodSelector();
+      renderDiaryEntries();
+      updateProgressWidgets();
+
+      // Restaurar pestaña activa guardada
+      if (appState.activeTab) {
+        switchTab(appState.activeTab);
+      }
+    });
+  </script>
+</body>
+</html>
